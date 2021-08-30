@@ -7,7 +7,7 @@ needs:
 - md2vim from https://github.com/FooSoft/md2vim
 - hub from https://github.com/github/hub/ to open a Github pull request
 
-```vim
+```sh
 #!/usr/bin/env bash
 
 # Replace github-user-name by your Github user name!
