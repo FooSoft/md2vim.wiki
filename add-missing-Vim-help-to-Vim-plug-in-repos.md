@@ -1,4 +1,4 @@
-```sh
+```vim
 #!/usr/bin/env bash
 
 # description: add missing Vim help to Vim plug-in repo
@@ -6,6 +6,9 @@
 # needs:
 # - md2vim from https://github.com/FooSoft/md2vim
 # - hub from https://github.com/github/hub/ to open a Github pull request
+
+# Replace github-user-name by your Github user name!
+USER=github-user-name
 
 for d in "$@"
   do (
@@ -32,10 +35,13 @@ for d in "$@"
     # set as help file
     echo ' vim:tw=78:ts=8:ft=help:norl:' >> "doc/$file"
 
+    hub fork
+    git remote rename origin upstream
+    git remote rename "$USER" origin
     # push
     git add --all && git commit -m 'add Vim help' && git push
     # open pull request
-    command -v hub >/dev/null 2>&1 && hub pull-request -p -m 'add Vim help'
+    hub pull-request -p -m 'add Vim help'
     echo "... done"
     )
 done
