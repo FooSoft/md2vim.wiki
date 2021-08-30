@@ -1,11 +1,14 @@
+Description: add missing Vim help to Vim plug-in repo
+
+Usage: `add-vim-help.sh repos/*` where `repos/*` are folders containing cloned repos without Vim help files
+
+needs:
+
+- md2vim from https://github.com/FooSoft/md2vim
+- hub from https://github.com/github/hub/ to open a Github pull request
+
 ```vim
 #!/usr/bin/env bash
-
-# description: add missing Vim help to Vim plug-in repo
-# usage: add-vim-help.sh repos/*
-# needs:
-# - md2vim from https://github.com/FooSoft/md2vim
-# - hub from https://github.com/github/hub/ to open a Github pull request
 
 # Replace github-user-name by your Github user name!
 USER=github-user-name
